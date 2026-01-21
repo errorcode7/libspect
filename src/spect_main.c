@@ -132,6 +132,19 @@ int main(int argc, char *argv[])
     int status;
     waitpid(pid, &status, 0);
     
+    /* If in tree mode, print the captured tree file */
+    if (strcmp(format, "tree") == 0) {
+        FILE *tree_fp = fopen("/tmp/libspect_tree.txt", "r");
+        if (tree_fp) {
+            char buffer[1024];
+            while (fgets(buffer, sizeof(buffer), tree_fp)) {
+                fputs(buffer, stdout);
+            }
+            fclose(tree_fp);
+            unlink("/tmp/libspect_tree.txt");
+        }
+    }
+    
     if (WIFEXITED(status)) {
         return WEXITSTATUS(status);
     }

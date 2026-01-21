@@ -18,8 +18,8 @@ all: dirs $(AUDIT_LIB) $(LIBSPECT)
 dirs:
 	@mkdir -p $(BINDIR)
 
-$(AUDIT_LIB): $(SRCDIR)/spect_audit.c $(SRCDIR)/libspect.h
-	$(CC) $(CFLAGS) -o $@ $< $(LDFLAGS_SO)
+$(AUDIT_LIB): $(SRCDIR)/spect_audit.c $(SRCDIR)/spect_elf.c $(SRCDIR)/libspect.h
+	$(CC) $(CFLAGS) -o $@ $(SRCDIR)/spect_audit.c $(SRCDIR)/spect_elf.c $(LDFLAGS_SO)
 
 $(LIBSPECT): $(SRCDIR)/spect_main.c
 	$(CC) $(CFLAGS) -o $@ $< $(LDFLAGS_BIN)
@@ -32,7 +32,7 @@ test: all
 	@$(LIBSPECT) --format=json /bin/echo test 2>&1 | head -5
 
 test-tree: all
-	@echo "=== Tree Mode ==="
+	@echo "=== Hybrid Tree Mode ==="
 	@$(LIBSPECT) --tree /bin/ls /tmp 2>&1 | head -30
 
 clean:
@@ -47,5 +47,5 @@ help:
 	@echo ""
 	@echo "Usage:"
 	@echo "  ./bin/libspect /bin/target              # List mode"
-	@echo "  ./bin/libspect --tree /bin/target       # Tree mode"  
+	@echo "  ./bin/libspect --tree /bin/target       # Tree mode (Hybrid)"  
 	@echo "  ./bin/libspect --format=json /bin/target"
